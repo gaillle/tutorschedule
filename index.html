@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rosegold">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tutor Schedule Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        /* Default to rosegold */
+        --color-bg: #FAF7F5;
+        --color-text-base: #3f3f46;
+        --color-text-muted: #78716c;
+        --color-text-subtle: #a8a29e;
+        --color-surface: #ffffff;
+        --color-surface-alt: #FDFBFB;
+        --color-surface-hover: #F5EBE9;
+        --color-border: #e7e5e4;
+        --color-input-bg: #f5f5f4;
+        --color-primary: #C8A1A0;
+        --color-primary-hover: #B5838D;
+        --color-primary-text: #ffffff;
+        --color-primary-active-bg: #F5EBE9;
+        --color-primary-active-text: #B5838D;
+        --color-secondary: #C0A98E;
+        --color-secondary-hover: #b4a286;
+        --color-secondary-text: #ffffff;
+        --color-success-bg: #f0fdfa;
+        --color-success-border: #ccfbf1;
+        --color-success-text: #134e4a;
+        --color-success-text-strong: #0f766e;
+        --color-warning-bg: #fffbeb;
+        --color-warning-border: #fef3c7;
+        --color-warning-text: #92400e;
+        --color-warning-text-strong: #d97706;
+        --color-danger-bg: #fef2f2;
+        --color-danger-border: #fee2e2;
+        --color-danger-text: #991b1b;
+        --color-danger-text-strong: #dc2626;
+        --scrollbar-track: #FEF6F6;
+        --scrollbar-thumb: #E6C7C2;
+        --scrollbar-thumb-hover: #D9B5B0;
+      }
+
+      [data-theme='forest'] {
+        --color-bg: #F4F6F3;
+        --color-text-base: #3A4F41;
+        --color-text-muted: #5A6F62;
+        --color-text-subtle: #8A9B8E;
+        --color-surface: #ffffff;
+        --color-surface-alt: #FAFCFA;
+        --color-surface-hover: #E9EAE6;
+        --color-border: #DCDEDC;
+        --color-input-bg: #EFF1EE;
+        --color-primary: #5A6F62;
+        --color-primary-hover: #4E6055;
+        --color-primary-text: #ffffff;
+        --color-primary-active-bg: #E9EAE6;
+        --color-primary-active-text: #4E6055;
+        --color-secondary: #8A7F70;
+        --color-secondary-hover: #7d7365;
+        --color-secondary-text: #ffffff;
+        --color-success-bg: #f0fdf4;
+        --color-success-border: #ccfbf1;
+        --color-success-text: #14532d;
+        --color-success-text-strong: #16a34a;
+        --color-warning-bg: #fefce8;
+        --color-warning-border: #fef9c3;
+        --color-warning-text: #854d0e;
+        --color-warning-text-strong: #ca8a04;
+        --color-danger-bg: #fef2f2;
+        --color-danger-border: #fee2e2;
+        --color-danger-text: #991b1b;
+        --color-danger-text-strong: #dc2626;
+        --scrollbar-track: #F4F6F3;
+        --scrollbar-thumb: #A2B0A8;
+        --scrollbar-thumb-hover: #8A9B8E;
+      }
+
+      [data-theme='winter'] {
+        --color-bg: #F5F7FA;
+        --color-text-base: #434A54;
+        --color-text-muted: #656D78;
+        --color-text-subtle: #A0AABF;
+        --color-surface: #FFFFFF;
+        --color-surface-alt: #FCFEFF;
+        --color-surface-hover: #E6E9ED;
+        --color-border: #DDE1E6;
+        --color-input-bg: #E6E9ED;
+        --color-primary: #5D9CEC;
+        --color-primary-hover: #4A89DC;
+        --color-primary-text: #ffffff;
+        --color-primary-active-bg: #DAE4F0;
+        --color-primary-active-text: #4A89DC;
+        --color-secondary: #AAB2BD;
+        --color-secondary-hover: #969FA9;
+        --color-secondary-text: #ffffff;
+        --color-success-bg: #f0fdf4;
+        --color-success-border: #ccfbf1;
+        --color-success-text: #14532d;
+        --color-success-text-strong: #16a34a;
+        --color-warning-bg: #fefce8;
+        --color-warning-border: #fef9c3;
+        --color-warning-text: #854d0e;
+        --color-warning-text-strong: #ca8a04;
+        --color-danger-bg: #fef2f2;
+        --color-danger-border: #fee2e2;
+        --color-danger-text: #991b1b;
+        --color-danger-text-strong: #dc2626;
+        --scrollbar-track: #F5F7FA;
+        --scrollbar-thumb: #A0AABF;
+        --scrollbar-thumb-hover: #656D78;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-hover);
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.5s ease-out forwards;
+      }
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-[var(--color-bg)] text-[var(--color-text-base)] antialiased">
+    <div id="root"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+          "@google/genai": "https://esm.sh/@google/genai"
+        }
+      }
+    </script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
